@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1" >
+  <title>AgroTech Solutions</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Favicon (SVG embebido como data URL). Cambia colores si deseas. -->
+
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <meta name="theme-color" content="#1a6c2e">
+
+  <style>
+    /* Fuente agradable opcional */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+
+    /* Animación simple de toast */
+    .toast-enter { transform: translateY(8px); opacity: 0; }
+    .toast-enter-active { transform: translateY(0); opacity: 1; transition: all .25s ease; }
+    .tab-active { border-color: #1a6c2e; color: #1a6c2e; background: #e8f5ec; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+
+  
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+
+      <a href="#home" class="flex items-center gap-3 group">        
+        <img alt="AgroTech favicon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a6c2e'/%3E%3Cpath d='M12 40c8-12 16-12 24 0 6-8 12-8 16 0' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%23ffffff'/%3E%3C/svg%3E" class="w-8 h-8 rounded">
+
+        <span class="font-semibold tracking-tight text-lg">AgroTech Solutions</span>
+      </a>
+
+      <!-- Botón hamburguesa en móvil -->
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <svg id="menu-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Menu en escritorio -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#sprints" class="hover:text-emerald-700">Sprints</a>
+        <a href="#alertas" class="hover:text-emerald-700">Alertas</a>
+        <a href="#multiusuario" class="hover:text-emerald-700">Multiusuario</a>
+        <a href="#contacto" class="hover:text-emerald-700">Contacto</a>
+      </nav>
+    </div>
+
+    <!-- Menu en móvil -->
+    <nav id="mobile-menu" class="hidden flex-col space-y-2 mt-3 pb-3 md:hidden text-sm">
+      <a href="#sprints" class="block px-3 py-2 rounded hover:bg-emerald-50">Sprints</a>
+      <a href="#alertas" class="block px-3 py-2 rounded hover:bg-emerald-50">Alertas</a>
+      <a href="#multiusuario" class="block px-3 py-2 rounded hover:bg-emerald-50">Multiusuario</a>
+      <a href="#contacto" class="block px-3 py-2 rounded hover:bg-emerald-50">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 items-center gap-10">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+            Monitoreo inteligente para <span class="text-emerald-700">agro</span> sostenible
+          </h1>
+          <p class="mt-4 text-gray-600 max-w-xl">Tableros, alertas y gestión multiusuario para la operación de tu finca o invernadero. Visible por sprints para evidenciar el avance del proyecto.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#sprints" class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow">Ver Sprints</a>
+            <a href="#alertas" class="px-4 py-2 rounded-xl border border-gray-300 hover:border-emerald-600 hover:text-emerald-700">Probar Alertas</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="rounded-2xl bg-white shadow-xl border p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase text-gray-500">Sensor suelo</p>
+                <p class="text-2xl font-semibold">Humedad 32%</p>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">En línea</span>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+              <div class="p-3 rounded-xl bg-gray-50 border">
+                <p class="text-xs text-gray-500">Temp</p>
+                <p class="font-semibold text-lg">25°C</p>
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border">
+                <p class="text-xs text-gray-500">pH</p>
+                <p class="font-semibold text-lg">6.5</p>
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border">
+                <p class="text-xs text-gray-500">H2O</p>
+                <p class="font-semibold text-lg">Adecuada</p>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-gray-500">*Datos de ejemplo / simulación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sprints -->
+  <section id="sprints" class="py-16 bg-white border-t border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl md:text-3xl font-bold">Evidencia de Sprints</h2>
+        <span class="text-sm text-gray-500">Proyecto: AgroTech Solutions</span>
+      </div>
+
+      <!-- Línea de tiempo -->
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Sprint 1 -->
+        <article class="rounded-2xl border bg-white p-5 shadow-sm">
+          <header class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold">Sprint 1</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">Hecho</span>
+          </header>
+          <p class="text-sm text-gray-600">Kickoff, definición de requerimientos, diseño UI, set-up Tailwind.</p>
+          <div class="mt-4">
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full w-[100%] bg-emerald-600"></div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">100% • 12–16 Ago</p>
+          </div>
+        </article>
+        <!-- Sprint 2 -->
+        <article class="rounded-2xl border bg-white p-5 shadow-sm">
+          <header class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold">Sprint 2</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">Hecho</span>
+          </header>
+          <p class="text-sm text-gray-600">Módulos base: sensores, tablero y simulación de alertas.</p>
+          <div class="mt-4">
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full w-[100%] bg-emerald-600"></div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">100% • 19–23 Ago</p>
+          </div>
+        </article>
+        <!-- Sprint 3 -->
+        <article class="rounded-2xl border bg-white p-5 shadow-sm">
+          <header class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold">Sprint 3</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-700">En curso</span>
+          </header>
+          <p class="text-sm text-gray-600">Gestión multiusuario (roles) y ajustes de UI.</p>
+          <div class="mt-4">
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full w-[65%] bg-emerald-600"></div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">65% • 26–30 Ago</p>
+          </div>
+        </article>
+        <!-- Sprint 4 -->
+        <article class="rounded-2xl border bg-white p-5 shadow-sm">
+          <header class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold">Sprint 4</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700">Plan</span>
+          </header>
+          <p class="text-sm text-gray-600">Integraciones (correo/SMS reales) y reportes.</p>
+          <div class="mt-4">
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full w-[15%] bg-emerald-600"></div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">15% • 2–6 Sep</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alertas (Simulación) -->
+  <section id="alertas" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl md:text-3xl font-bold">Generación de alertas (Simulación)</h2>
+        <span class="text-xs text-gray-500">*No envía correos reales</span>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <!-- Configuración de umbral -->
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold mb-4">Configurar umbrales</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="text-sm">Humedad mínima (%)
+              <input id="thHumedad" type="number" value="30" class="mt-1 w-full rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600" >
+            </label>
+            <label class="text-sm">Temperatura máxima (°C)
+              <input id="thTemp" type="number" value="30" class="mt-1 w-full rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600" >
+            </label>
+          </div>
+          <p class="mt-3 text-xs text-gray-500">El sistema simulará el envío de correo/SMS cuando un valor supere el umbral configurado.</p>
+        </div>
+
+        <!-- Disparador de alerta -->
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold mb-4">Disparar alerta</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="text-sm">Destino (email o número)
+              <input id="destino" type="text" placeholder="cliente@agro.com / +573001234567" class="mt-1 w-full rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600" >
+            </label>
+            <label class="text-sm">Canal
+              <select id="canal" class="mt-1 w-full rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600">
+                <option value="email">Email</option>
+                <option value="sms">SMS</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-4">
+            <button data-alert="humedad" class="alert-btn px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">Humedad baja</button>
+            <button data-alert="temperatura" class="alert-btn px-4 py-2 rounded-xl bg-amber-600 text-white hover:bg-amber-700">Temperatura alta</button>
+            <button data-alert="ph" class="alert-btn px-4 py-2 rounded-xl bg-sky-600 text-white hover:bg-sky-700">pH fuera de rango</button>
+          </div>
+          <p class="mt-3 text-xs text-gray-500">Pulsa un botón para simular el envío de una notificación.</p>
+        </div>
+      </div>
+
+      <!-- Área de registro -->
+      <div class="mt-6 rounded-2xl border bg-white p-6 shadow-sm">
+        <h4 class="font-semibold mb-3">Registro de notificaciones</h4>
+        <ul id="log" class="space-y-2 text-sm"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multiusuario / Roles -->
+  <section id="multiusuario" class="py-16 bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold">Multiusuario y Roles</h2>
+      <p class="mt-2 text-gray-600">Un mismo cliente puede tener varios usuarios con diferentes roles. Usa las pestañas para ver permisos.</p>
+
+      <!-- Tabs roles -->
+      <div class="mt-6 flex gap-2">
+        <button id="tab-admin" class="role-tab px-4 py-2 rounded-xl border">Administrador</button>
+        <button id="tab-tecnico" class="role-tab px-4 py-2 rounded-xl border">Técnico</button>
+      </div>
+
+      <!-- Paneles -->
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div id="panel-admin" class="rounded-2xl border bg-white p-6 shadow-sm hidden">
+          <h3 class="font-semibold">Panel Administrador</h3>
+          <ul class="mt-3 space-y-2 text-sm list-disc list-inside">
+            <li>Gestión de usuarios (crear, editar, resetear claves).</li>
+            <li>Configuración de umbrales globales.</li>
+            <li>Reportes y exportaciones.</li>
+          </ul>
+          <div class="mt-4 flex gap-3">
+            <button class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">Crear usuario</button>
+            <button class="px-4 py-2 rounded-xl border">Exportar CSV</button>
+          </div>
+        </div>
+        <div id="panel-tecnico" class="rounded-2xl border bg-white p-6 shadow-sm hidden">
+          <h3 class="font-semibold">Panel Técnico</h3>
+          <ul class="mt-3 space-y-2 text-sm list-disc list-inside">
+            <li>Visualización de sensores asignados.</li>
+            <li>Confirmación/cierre de alertas.</li>
+            <li>Bitácora de mantenimiento.</li>
+          </ul>
+          <div class="mt-4 flex gap-3">
+            <button class="px-4 py-2 rounded-xl bg-sky-600 text-white hover:bg-sky-700">Ver sensores</button>
+            <button class="px-4 py-2 rounded-xl border">Registrar visita</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de ejemplo usuarios -->
+      <div class="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold">Usuarios del cliente</h4>
+          <button class="px-3 py-2 rounded-xl border hover:border-emerald-600 hover:text-emerald-700">Agregar</button>
+        </div>
+        <div class="mt-4 overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="text-left text-gray-500">
+                <th class="py-2">Nombre</th>
+                <th class="py-2">Email</th>
+                <th class="py-2">Rol</th>
+                <th class="py-2">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y">
+              <tr>
+                <td class="py-2">Ana Gómez</td>
+                <td class="py-2">ana@agrotech.com</td>
+                <td class="py-2">Administrador</td>
+                <td class="py-2"><span class="px-2 py-1 rounded-full text-xs bg-emerald-100 text-emerald-700">Activo</span></td>
+              </tr>
+              <tr>
+                <td class="py-2">Luis Pérez</td>
+                <td class="py-2">luis@agrotech.com</td>
+                <td class="py-2">Técnico</td>
+                <td class="py-2"><span class="px-2 py-1 rounded-full text-xs bg-yellow-100 text-yellow-700">Pendiente</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto / Footer -->
+  <section id="contacto" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border bg-white p-6 shadow-sm">
+        <h2 class="text-2xl font-bold">Contacto</h2>
+        <p class="mt-2 text-gray-600">Deja tus datos y nos pondremos en contacto.</p>
+        <div class="mt-4 grid md:grid-cols-3 gap-4">
+          <input type="text" placeholder="Nombre" class="rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600" >
+          <input type="email" placeholder="Email" class="rounded-xl border-gray-300 focus:ring-emerald-600 focus:border-emerald-600" >
+          <button class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">Enviar</button>
+        </div>
+      </div>
+      <p class="text-center text-xs text-gray-500 mt-6">© 2025 AgroTech Solutions • Prototipo educativo</p>
+    </div>
+  </section>
+
+  <!-- Toast container -->
+  <div id="toasts" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+
+  <script>
+    // Utilidades básicas
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => document.querySelectorAll(q);
+
+    // Tabs de roles
+    const tabs = { admin: $('#tab-admin'), tecnico: $('#tab-tecnico') };
+    const panels = { admin: $('#panel-admin'), tecnico: $('#panel-tecnico') };
+
+    function setRole(role) {
+      // Botones
+      Object.values(tabs).forEach(btn => btn.classList.remove('tab-active'));
+      tabs[role].classList.add('tab-active');
+      // Paneles
+      Object.values(panels).forEach(p => p.classList.add('hidden'));
+      panels[role].classList.remove('hidden');
+    }
+
+    tabs.admin.addEventListener('click', () => setRole('admin'));
+    tabs.tecnico.addEventListener('click', () => setRole('tecnico'));
+    // Estado inicial
+    setRole('admin');
+
+    // Toast/Notificación visual
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toasts');
+      const el = document.createElement('div');
+      const color = type === 'success' ? 'bg-emerald-600' : type === 'warn' ? 'bg-amber-600' : 'bg-gray-800';
+      el.className = `toast-enter px-4 py-3 rounded-xl text-white shadow ${color}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      // animación de entrada
+      requestAnimationFrame(() => el.classList.add('toast-enter-active'));
+      // auto-remove
+      setTimeout(() => {
+        el.classList.remove('toast-enter-active');
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 3500);
+    }
+
+    
+// Menú hamburguesa
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuOpen = document.getElementById('menu-open');
+const menuClose = document.getElementById('menu-close');
+
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('hidden');
+  menuOpen.classList.toggle('hidden');
+  menuClose.classList.toggle('hidden');
+});
+
+    // Simulación de alertas
+    const log = document.getElementById('log');
+    const destino = document.getElementById('destino');
+    const canal = document.getElementById('canal');
+    const thH = document.getElementById('thHumedad');
+    const thT = document.getElementById('thTemp');
+
+    function addLog(text) {
+      const li = document.createElement('li');
+      li.className = 'p-3 rounded-xl bg-gray-50 border';
+      li.textContent = text;
+      log.prepend(li);
+    }
+
+    $$('.alert-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tipo = btn.dataset.alert;
+        const dest = destino.value.trim() || '(sin destino)';
+        const via = canal.value.toUpperCase();
+
+        let supera = false; let detalle = '';
+        if (tipo === 'humedad') { supera = true; detalle = `Humedad por debajo de ${thH.value}%`; }
+        if (tipo === 'temperatura') { supera = true; detalle = `Temperatura por encima de ${thT.value}°C`; }
+        if (tipo === 'ph') { supera = true; detalle = 'pH fuera de rango (5.5–7.0)'; }
+
+        if (supera) {
+          const msg = `ALERTA enviada por ${via} a ${dest}: ${detalle}`;
+          addLog(`${new Date().toLocaleString()} — ${msg}`);
+          showToast('Simulación: ' + msg, 'success');
+        } else {
+          addLog(`${new Date().toLocaleString()} — Sin alerta generada`);
+          showToast('No se superó ningún umbral', 'warn');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
